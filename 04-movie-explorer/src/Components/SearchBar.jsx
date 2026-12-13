@@ -1,13 +1,18 @@
 import { useState } from "react";
 import { Search } from "lucide-react";
+import './Searchbar.css'
+
 function SearchBar({ onSearch }) {
   const [query, setQuery] = useState("");
 
   function handleSubmit(event) {
     event.preventDefault();
+
     if (!query.trim()) return;
+
     onSearch(query.trim());
   }
+
   return (
     <form className="search-bar" onSubmit={handleSubmit}>
       <input
@@ -16,6 +21,7 @@ function SearchBar({ onSearch }) {
         value={query}
         onChange={(event) => setQuery(event.target.value)}
       />
+
       <button type="submit">
         <Search size={20} />
         Search
@@ -23,3 +29,5 @@ function SearchBar({ onSearch }) {
     </form>
   );
 }
+
+export default SearchBar;

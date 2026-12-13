@@ -1,0 +1,38 @@
+.search-bar {
+  display: flex;
+  gap: 12px;
+  max-width: 600px;
+  margin: 30px auto;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 14px 18px;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  outline: none;
+  background: #1e293b;
+  color: white;
+  font-size: 15px;
+}
+
+.search-bar input:focus {
+  border-color: #6366f1;
+}
+
+.search-bar button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #6366f1;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.search-bar button:hover {
+  background: #4f46e5;
+}
