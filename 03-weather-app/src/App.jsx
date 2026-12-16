@@ -4,13 +4,14 @@ import WeatherMap from "./components/WeatherMap";
 import SearchBar from "./components/SearchBar";
 import CurrentWeather from "./components/CurrentWeather";
 import { getCityFromCoordinates } from "./services/weatherapi";
-
+import WeeklyForecast from "./components/WeeklyForecast";
 import { getCityCoordinates, getWeather } from "./services/weatherapi";
 
 function App() {
   const [city, setCity] = useState("");
   const [weatherData, setWeatherData] = useState(null);
   const [dailyForecast, setDailyForecast] = useState(null);
+  
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -30,10 +31,10 @@ function App() {
       const cityData = data.results[0];
 
       const weather = await getWeather(cityData.latitude, cityData.longitude);
-setWeatherData(weather.current);
-setDailyForecast(weather.daily);
-setCity(cityData.name);
-console.log("Daily Forecast:", weather.daily);
+      setWeatherData(weather.current);
+      setDailyForecast(weather.daily);
+      setCity(cityData.name);
+      console.log("Daily Forecast:", weather.daily);
     } catch (err) {
       console.error(err);
       setError("Something went wrong. Please try again.");
@@ -41,24 +42,29 @@ console.log("Daily Forecast:", weather.daily);
       setLoading(false);
     }
   }
-  async function handleMapSelect(location){
-    setLoading(true)
-    setError("")
-    try{
+  async function handleMapSelect(location) {
+    setLoading(true);
+    setError("");
+    try {
+      const locationData = await getCityFromCoordinates(
+        location.latitude,
+        location.longitude,
+      );
+      const weather = await getWeather(location.latitude, location.longitude);
 
-      const locationData = await getCityFromCoordinates(location.latitude,location.longitude)
-      const weather = await getWeather(location.latitude,location.longitude)
-
-      setCity(locationData.country?`${locationData.city},${locationData.country}`:locationData.city)
-      setWeatherData(weather.current) 
+      setCity(
+        locationData.country
+          ? `${locationData.city},${locationData.country}`
+          : locationData.city,
+      );
+      setWeatherData(weather.current);
       setDailyForecast(weather.daily);
       console.log("Daily Forecast:", weather.daily);
-    }
-    catch(err){
-      console.error(err)
+    } catch (err) {
+      console.error(err);
       setError("Could not get weather for this location.");
-    }finally{
-      setLoading(false)
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -85,14 +91,11 @@ console.log("Daily Forecast:", weather.daily);
           {city && <p className="city-name">Weather in {city}</p>}
 
           <CurrentWeather weatherData={weatherData} />
-     
+          <WeeklyForecast dailyForecast={dailyForecast}/>
         </>
       )}
-         <WeatherMap
-            onLocationSelect={handleMapSelect}
-          />
+      <WeatherMap onLocationSelect={handleMapSelect} />
     </main>
-    
   );
 }
 

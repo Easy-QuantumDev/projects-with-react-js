@@ -2,7 +2,9 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import { movieDetail } from "../services/movieApi";
-
+import { Link } from "react-router";
+import { ArrowLeft ,Star } from "lucide-react";
+import './movieDetails.css'
 function MovieDetails() {
   const { imdbID } = useParams();
 
@@ -43,20 +45,67 @@ function MovieDetails() {
   }
 
   return (
-    <main className="movie-details">
-      <h1>{movie.Title}</h1>
+  <main className="movie-details">
+    <Link to="/" className="details-back">
+      <ArrowLeft size={18} />
+      Back to movies
+    </Link>
 
-      <img src={movie.Poster} alt={movie.Title} />
+    <div className="movie-details-container">
+      <div className="details-poster">
+        <img
+          src={movie.Poster !== "N/A" ? movie.Poster : "/placeholder.png"}
+          alt={movie.Title}
+        />
+      </div>
 
-      <p>{movie.Plot}</p>
-      <p>Year: {movie.Year}</p>
-      <p>Genre: {movie.Genre}</p>
-      <p>Director: {movie.Director}</p>
-      <p>Actors: {movie.Actors}</p>
-      <p>Runtime: {movie.Runtime}</p>
-      <p>IMDb Rating: {movie.imdbRating}</p>
-    </main>
-  );
+      <div className="details-content">
+        <h1>{movie.Title}</h1>
+
+        <div className="details-meta">
+          <span>{movie.Year}</span>
+          <span>{movie.Runtime}</span>
+          <span>{movie.Rated}</span>
+          <span>{movie.Genre}</span>
+        </div>
+
+        <div className="details-rating">
+          <Star size={25} />
+          <strong>{movie.imdbRating}</strong>
+          <small>IMDb Rating / 10</small>
+        </div>
+
+        <div className="details-section">
+          <h2>Overview</h2>
+          <p>{movie.Plot}</p>
+        </div>
+
+        <div className="details-credits">
+          <div className="credit-item">
+            <span>Director</span>
+            <strong>{movie.Director}</strong>
+          </div>
+
+          <div className="credit-item">
+            <span>Actors</span>
+            <strong>{movie.Actors}</strong>
+          </div>
+
+          <div className="credit-item">
+            <span>Writer</span>
+            <strong>{movie.Writer}</strong>
+          </div>
+
+          <div className="credit-item">
+            <span>Language</span>
+            <strong>{movie.Language}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+);
+  
 }
 
 export default MovieDetails;

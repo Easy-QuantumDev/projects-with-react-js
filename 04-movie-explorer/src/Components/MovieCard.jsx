@@ -1,8 +1,10 @@
 import { Star, Calendar } from "lucide-react";
+import { Link } from "react-router";
+
 function MovieCard({movie}){
 return (
     <>
-    
+    <Link to={`/movie/${movie.imdbID}`} className="movie-card-link"> 
     <article className="movie-card">
       <div className="movie-poster">
         <img
@@ -31,7 +33,9 @@ return (
         </div>
       </div>
     </article>
+    </Link>
     </>
+
 )
 }
 export default MovieCard
