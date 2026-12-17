@@ -128,8 +128,8 @@ return sorted;
      filters={filters}
      onFilterChange={handleFilterChange}
       onReset={handleResetFilter}
-     sortOrder={sortOrder}
-     onSortChange={setSortOrder}
+     SortOrder={sortOrder}
+     onSortSearch={setSortOrder}
      />
 
 
