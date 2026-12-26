@@ -1,4 +1,4 @@
-
+import {Link} from 'react-router'
 import './ProductCard.css'
 
 function ProductCard({ product }) {
@@ -12,7 +12,7 @@ function ProductCard({ product }) {
       />
 
       <h4 className="product-card-title">
-        {product.title}
+        <Link to={`/products/${product.id}`}>{product.title}</Link>
       </h4>
 
       <p className="product-card-price">
