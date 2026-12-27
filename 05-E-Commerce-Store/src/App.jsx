@@ -5,7 +5,7 @@ import { Route, Routes } from "react-router"
 import ProductCard from "../Components/ProductCard"
 import FilterBar from "../Components/FilterBar"
 import SearchBar from "../Components/SearchBar"
-import ProductDetails from "../pages/ProductDetails"
+import ProductDetails from "../pages/ProductDetail"
 import "./App.css"
 
 function App() {
@@ -70,47 +70,62 @@ function App() {
   })
 
   // Routes
-  return (
-    <Routes>
-      <Route
-        path="/"
-        element={
-          <main className="app-container">
+return (
+  <Routes>
+    <Route
+      path="/"
+      element={
+        <main className="app-container">
+          <section className="products-section">
             <header className="store-header">
-              <SearchBar search={search} setSearch={setSearch} />
+              <div className="store-heading">
+                <span className="store-eyebrow">STORE CATALOG</span>
+                <h1>Explore Products</h1>
+                <p>Browse the collection and find your next favorite.</p>
+              </div>
 
-              <FilterBar
-                categories={categories}
-                selectedCategory={selectedCategory}
-                setSelectedCategory={setSelectedCategory}
-                sortOrder={sortOrder}
-                setSortOrder={setSortOrder}
-              />
-
-              <h1>My Store</h1>
-              <p>Discover our latest products</p>
+              <div className="store-controls">
+                <SearchBar search={search} setSearch={setSearch} />
+                <FilterBar
+                  categories={categories}
+                  selectedCategory={selectedCategory}
+                  setSelectedCategory={setSelectedCategory}
+                  sortOrder={sortOrder}
+                  setSortOrder={setSortOrder}
+                />
+              </div>
             </header>
 
+            <div className="catalog-heading">
+              <h2>Product collection</h2>
+              {!loading && !error && (
+                <span className="catalog-count">
+                  {sortedProducts.length} products
+                </span>
+              )}
+            </div>
+
             {loading ? (
-              <p className="loading">Loading products...</p>
+              <p className="loading" role="status">Loading products...</p>
             ) : error ? (
-              <p className="error-message">{error}</p>
+              <p className="error-message" role="alert">{error}</p>
             ) : sortedProducts.length === 0 ? (
               <p className="empty-message">No matching products found.</p>
             ) : (
-              <section className="products-grid">
+              <div className="products-grid">
                 {sortedProducts.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
-              </section>
+              </div>
             )}
-          </main>
-        }
-      />
+          </section>
+        </main>
+      }
+    />
+    <Route path="/products/:id" element={<ProductDetails />} />
+  </Routes>
+)
 
-      <Route path="/products/:id" element={<ProductDetails />} />
-    </Routes>
-  )
 }
 
 export default App
